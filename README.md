@@ -1,221 +1,203 @@
 # PlanetMatch — Find the Moon and Mars on Earth
 
-**PlanetMatch** encontra, mede e explica lugares da Terra que servem de **análogo** para bases e pousos na **Lua** e
-em **Marte**, usando dados abertos da NASA e de outras agências. Como um app de *match*: para cada lugar da Lua ou de
-Marte, ele acha os pares mais parecidos na Terra — e mostra por que combinam e onde não combinam.
+**PlanetMatch** é uma aplicação web que identifica, compara e explica locais da Terra que podem servir como **análogos** para regiões da Lua e de Marte. Utilizando dados abertos da NASA e de outras instituições científicas, a plataforma procura ambientes terrestres com características semelhantes às de locais selecionados nos dois corpos celestes.
 
-> Projeto da equipe **NASACODE** para o NASA Space Apps Challenge 2026, desafio
-> [*Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars*](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/).
+O projeto foi desenvolvido pela equipe **NASACODE** para o [NASA Space Apps Challenge 2026](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/), no desafio [Identify Earth Locations that Analog the Permanent Moon Base Locations and Mars](https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/).
+
+## Acesse o projeto
+
+- **Aplicação online:** https://planetmatch.onrender.com/
+- **Repositório:** https://github.com/caio180/Projeto_nasa_space_apps
+- **Desafio NASA Space Apps:** https://www.spaceappschallenge.org/2026/challenges/permanent-moon-base-locations-and-mars/
+
+## Sobre o projeto
+
+Antes de enviar equipamentos e missões tripuladas à Lua ou a Marte, agências espaciais utilizam ambientes da Terra para testar tecnologias, estudar terrenos e simular determinadas condições de exploração. Desertos, regiões polares, crateras e áreas vulcânicas podem apresentar características úteis para essas pesquisas.
+
+Entretanto, nenhum lugar terrestre reproduz completamente as condições encontradas na Lua ou em Marte. Além disso, a semelhança depende da finalidade da análise: uma região adequada para testar a navegação de um rover pode não ser a mais indicada para estudos de astrobiologia.
+
+O PlanetMatch busca tornar essa comparação mais sistemática. Em vez de considerar apenas a aparência dos lugares, a plataforma utiliza critérios mensuráveis, dados científicos e uma classificação explicável para indicar quais regiões terrestres apresentam maior proximidade com o alvo escolhido.
+
+## Funcionalidades
+
+A experiência é organizada em seis etapas:
+
+| Etapa | Descrição |
+|---|---|
+| **01 — Objetivo** | Seleção do tipo de análise: navegação de rovers, astrobiologia ou operações de base. Cada objetivo apresenta seus critérios e respectivos pesos. |
+| **02 — Alvo** | Escolha de uma região da Lua ou de Marte para realizar a comparação. |
+| **03 — Busca** | Análise de 20 locais terrestres, incluindo 15 regiões de referência e 5 áreas brasileiras. |
+| **04 — Ranking** | Classificação dos locais de acordo com a distância calculada, com detalhamento dos critérios, dados ausentes e validação por referências conhecidas. |
+| **05 — Mapa e visualização** | Exibição dos candidatos em um mapa interativo, com acesso à comparação dos terrenos, modelos de relevo 3D e imagens. |
+| **06 — Passaporte científico** | Geração de um relatório com métricas, evidências, fontes, limitações e proposta de experimento. O conteúdo pode ser exportado em Markdown ou JSON. |
+
+### Objetivos de análise
+
+- **Navegação de rovers:** considera características do terreno relevantes para a mobilidade, como declividade e rugosidade em diferentes escalas.
+- **Astrobiologia:** considera fatores ambientais, como aridez, carbono orgânico do solo, vegetação e temperatura.
+- **Operações de base:** avalia características relacionadas à adequação do terreno para pouso e possíveis operações de superfície.
+
+### Comparação explicável
+
+O ranking utiliza uma distância ponderada entre os valores padronizados dos critérios do local terrestre e do alvo lunar ou marciano.
+
+A plataforma não apresenta um percentual universal de semelhança. O resultado depende do objetivo selecionado e dos pesos definidos para cada critério. Valores menores indicam maior proximidade dentro dos parâmetros analisados, não uma equivalência completa entre os ambientes.
+
+Dados ausentes não são tratados como notas: eles são desconsiderados no cálculo e identificados nos resultados.
+
+## Tecnologias utilizadas
+
+O PlanetMatch foi desenvolvido como uma aplicação **Full Stack**, separando a interface web, a API responsável pelo processamento das informações e os serviços externos utilizados para obter dados científicos.
+
+### Frontend
+
+- **[React](https://react.dev/):** biblioteca utilizada para construir a interface da aplicação por meio de componentes reutilizáveis e elementos interativos.
+- **[TypeScript](https://www.typescriptlang.org/):** utilizado também no frontend, permitindo tipar componentes, propriedades e dados recebidos da API.
+- **[Vite](https://vite.dev/):** ferramenta responsável pelo ambiente de desenvolvimento e pela geração da versão de produção do frontend.
+
+A interface permite selecionar objetivos e regiões, consultar os resultados da análise, explorar o ranking e acessar as comparações detalhadas.
+
+### Backend
+
+- **[Node.js](https://nodejs.org/):** ambiente de execução JavaScript utilizado para executar o servidor e a lógica do backend.
+- **[TypeScript](https://www.typescriptlang.org/):** linguagem utilizada no desenvolvimento do backend, adicionando tipagem estática ao JavaScript e auxiliando na organização e manutenção do código.
+- **[Express](https://expressjs.com/):** framework utilizado para estruturar o servidor HTTP, definir as rotas da API REST e receber as requisições enviadas pelo frontend.
+
+O backend concentra as regras de análise, os cálculos de comparação, a organização dos resultados e a comunicação com as fontes externas de dados. Sua estrutura é organizada em diretórios responsáveis por modelos, serviços, controladores e rotas.
+
+### Mapas e visualização 3D
+
+- **[Three.js](https://threejs.org/):** biblioteca utilizada para renderizar e explorar modelos tridimensionais de relevo, permitindo visualizar diferenças de terreno com maior profundidade.
+- **[MapLibre GL JS](https://maplibre.org/):** biblioteca utilizada na apresentação de mapas interativos e na localização dos candidatos analisados.
+
+Essas ferramentas complementam a análise numérica com recursos visuais, facilitando a exploração dos locais e a comparação entre as superfícies.
+
+### Integração com APIs e dados científicos
+
+A aplicação consulta fontes externas para reunir informações ambientais, topográficas, geológicas e imagens de diferentes regiões da Terra, da Lua e de Marte.
+
+Entre as principais fontes e conjuntos de dados utilizados estão:
+
+- **NASA POWER:** informações climáticas, como temperatura, precipitação, vento, umidade e radiação solar.
+- **NASA MODIS:** dados de vegetação e temperatura da superfície.
+- **NASA GIBS:** recursos de mapas e imagens para visualização geográfica.
+- **NASA PDS Geosciences:** dados de composição da superfície lunar e marciana.
+- **Microsoft Planetary Computer:** acesso a conjuntos de dados geoespaciais, incluindo Copernicus DEM e Sentinel-2.
+- **USGS Astrogeology:** dados de relevo e imagens de Marte e da Lua.
+- **ISRIC SoilGrids:** informações sobre propriedades e composição dos solos.
+- **Macrostrat:** dados e mapas relacionados à geologia.
+
+As fontes são utilizadas conforme a disponibilidade de cada tipo de informação e sua aplicação nos critérios de comparação. O projeto também registra a procedência dos dados no passaporte científico.
+
+## Arquitetura do projeto
+
+O repositório está dividido em duas aplicações principais: `backend`, responsável pela API e pelo processamento dos dados, e `frontend`, responsável pela interface e pela visualização das informações.
+
+```text
+Projeto_nasa_space_apps/
+├── backend/
+│   ├── controller/       # Tratamento das requisições
+│   ├── model/            # Regras de negócio, métricas e cálculos
+│   ├── routes/           # Definição dos endpoints da API
+│   ├── services/         # Integração com fontes externas e processamento
+│   ├── .env              # Variáveis de ambiente locais
+│   ├── .env.example      # Exemplo de configuração das variáveis
+│   ├── .gitignore
+│   ├── index.ts          # Ponto de entrada do backend
+│   ├── package.json
+│   ├── package-lock.json
+│   └── tsconfig.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/   # Componentes da interface
+│   │   ├── api.ts        # Comunicação com a API do backend
+│   │   ├── App.tsx       # Componente principal da aplicação
+│   │   ├── main.tsx      # Inicialização do frontend
+│   │   ├── styles.css    # Estilos da aplicação
+│   │   ├── types.ts      # Tipagens utilizadas no frontend
+│   │   └── vite-env.d.ts
+│   ├── .gitignore
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   ├── tsconfig.tsbuildinfo
+│   └── vite.config.ts
+│
+├── LICENSE
+└── README.md
+```
+
+> As pastas `node_modules` e os arquivos gerados localmente não são detalhados como parte do código-fonte principal. O arquivo `.env` contém configurações locais e não deve receber credenciais ou informações sensíveis no repositório. O `.env.example` serve como referência para essas configurações.
+
+### Comunicação entre frontend e backend
+
+O frontend realiza requisições HTTP à API REST para obter os objetivos disponíveis, consultar os locais, solicitar rankings e carregar as informações necessárias para as comparações.
+
+O backend recebe essas requisições, executa as regras e os cálculos correspondentes e, quando necessário, consulta serviços externos. Em seguida, organiza os dados e retorna as respostas para a interface.
+
+Essa separação permite manter a apresentação visual independente das regras de processamento e das integrações com as fontes científicas.
+
+### Principais rotas da API
+
+| Método e rota | Descrição |
+|---|---|
+| `GET /api/objetivos` | Retorna os objetivos, critérios, pesos e informações sobre o índice de comparação. |
+| `GET /api/ranking?objetivo=rover&local=jezero` | Retorna os locais terrestres ordenados pela distância em relação ao alvo. |
+| `GET /api/passaporte?objetivo=&local=&candidato=` | Gera as informações do passaporte científico de um candidato. |
+| `GET /api/compatibilidade?local=&analogo=` | Retorna a comparação detalhada entre o local terrestre e o alvo. |
+| `GET /api/locais` e `GET /api/analogos` | Retornam as regiões da Lua e de Marte e as fichas dos locais terrestres. |
+| `POST /api/relevo` e `GET /api/locais/:id/relevo` | Disponibilizam os dados de relevo utilizados nas visualizações. |
+| `POST /api/imagem` e `GET /api/locais/:id/imagem` | Disponibilizam imagens dos locais terrestres e dos alvos. |
+| `GET /api/ambiente?lon=&lat=` | Retorna informações ambientais de um ponto da Terra. |
+| `GET /api/locais/:id/composicao` | Retorna dados de composição da superfície do alvo. |
+
+## Resultados e contribuições
+
+O projeto realiza comparações para diferentes objetivos e utiliza regiões conhecidas como referências para avaliar os resultados do método.
+
+Entre os resultados documentados estão:
+
+| Objetivo e alvo | Referência conhecida | Resultado da referência | Novo candidato destacado |
+|---|---|---:|---|
+| Astrobiologia — Cratera Jezero (Marte) | Deserto do Atacama | 7º de 20 | Cratera El’gygytgyn |
+| Operações de base — Mons Mouton (Lua) | Cratera de Haughton | 1º de 20 | Planalto de Putorana |
+| Navegação de rovers — Cratera Jezero (Marte) | Vale da Morte | 19º de 20 | **Jalapão (TO), 2º de 20** |
+
+Um dos destaques do projeto é a identificação do Jalapão, no Tocantins, como um candidato promissor para estudos relacionados à navegação de rovers. Esse resultado representa uma hipótese baseada nos critérios avaliados e ainda depende de validação em campo.
+
+## Cuidados metodológicos e limitações
+
+A comparação considera diferenças entre os dados utilizados, como resolução espacial, escala de medição e características dos sensores. Para reduzir distorções, a plataforma busca comparar áreas equivalentes e utilizar resoluções compatíveis.
+
+Também são consideradas limitações importantes:
+
+- A busca avalia 20 locais selecionados, não todas as regiões do planeta.
+- A resolução dos modelos de relevo não permite medir elementos muito pequenos, como pedras e degraus.
+- Os modelos de elevação da Terra podem incluir vegetação e construções, enquanto os modelos lunares e marcianos representam o terreno.
+- Nenhum ambiente terrestre reproduz integralmente a gravidade, a pressão atmosférica e a radiação da Lua ou de Marte.
+- Os novos candidatos identificados pelo projeto são hipóteses e precisam de estudos adicionais e validação em campo.
+
+## Fontes científicas e referências
+
+O PlanetMatch utiliza conjuntos de dados de agências espaciais e instituições científicas, além de estudos técnicos para fundamentar os critérios de comparação.
+
+- [NASA Planetary Analogs](https://science.nasa.gov/solar-system/planetary-analogs/)
+- [Microsoft Planetary Computer — Copernicus DEM GLO-30](https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30)
+- [USGS Astrogeology](https://stac.astrogeology.usgs.gov/)
+- [NASA POWER](https://power.larc.nasa.gov/)
+- [ISRIC SoilGrids](https://soilgrids.org/)
+- [NASA GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api)
+- [NASA PDS Geosciences](https://pds-geosciences.wustl.edu/)
+- Shepard et al. (2001) — [Rugosidade de terrenos naturais em diferentes escalas](https://doi.org/10.1029/2000JE001429).
+- Kreslavsky & Head (2000) — [Rugosidade de Marte em escala de quilômetros](https://doi.org/10.1029/2000JE001259).
+- Chavez (1988) — [Correção do espalhamento atmosférico em imagens](https://doi.org/10.1016/0034-4257(88)90019-3).
+
+## Equipe
+
+Projeto desenvolvido pela equipe **NASACODE** durante o NASA Space Apps Challenge 2026.
 
 ---
 
-## Em uma frase
-
-Você escolhe **para que** quer testar (rover, astrobiologia ou base), escolhe **onde** (uma região da Lua ou de Marte),
-e o PlanetMatch **mede** vários lugares da Terra com os mesmos critérios, **ordena** os mais parecidos, mostra **por que**
-e **onde a analogia falha**, e entrega um **passaporte científico** com todas as fontes.
-
-## O problema
-
-Antes de ir à Lua ou a Marte, a NASA testa equipamentos e métodos em lugares da Terra parecidos — desertos, regiões
-polares, vulcões, crateras. Mas:
-
-- nenhum lugar da Terra é igual à Lua ou a Marte em tudo;
-- "parecido" depende do teste: um bom lugar para testar um rover pode ser péssimo para buscar sinais de vida;
-- muitos análogos foram escolhidos pela aparência, não por medidas comparáveis.
-
-O desafio pede para **identificar e caracterizar análogos — inclusive novos —, explicar o que os torna análogos e o
-que não**, usando dados abertos.
-
-## O que o PlanetMatch faz
-
-A tela segue seis passos, nesta ordem: **primeiro a evidência, depois a imersão em 3D**.
-
-| Passo | O que acontece |
-|---|---|
-| **01 · Objetivo** | Escolha o teste: **navegação de rovers**, **astrobiologia** ou **operações de base**. Cada objetivo mostra os critérios usados, o peso de cada um e o motivo. |
-| **02 · Alvo** | Escolha a região: Jezero, Gale ou Utopia (Marte); Apollo 11, Apollo 15, Marius ou Bessel (Lua); Nobile Rim 2 ou Mons Mouton (polo sul da Lua, candidatas do Artemis III). |
-| **03 · Busca** | A plataforma mede **20 lugares da Terra** — 15 do catálogo e 5 áreas do Brasil sem estudos de análogo — numa janela do mesmo tamanho da do alvo e com o mesmo tamanho de pixel. |
-| **04 · Comparação** | Um **ranking explicável**: a distância de cada lugar ao alvo, o cálculo de cada critério, os dados que faltaram e uma **validação** com uma referência conhecida. |
-| **05 · Mapa** | Os candidatos num mapa da NASA, coloridos pela distância ao alvo. Daqui se abre a comparação detalhada, com relevo 3D e fotos de satélite. |
-| **06 · Passaporte** | Um resumo científico do lugar escolhido — referência, métricas, evidências, diferenças e o **experimento proposto** —, para baixar em Markdown ou JSON. |
-
-### Por que não existe "% de parecido com Marte"
-
-Não existe um percentual universal de semelhança. O PlanetMatch mede a **distância ponderada** entre o lugar da Terra e o
-alvo, **só nos critérios do objetivo escolhido**:
-
-```
-D = √( Σ wᵢ · (z_Terra,i − z_Alvo,i)² / Σ wᵢ )
-```
-
-- **z** é o valor de cada critério padronizado (valor − média ÷ desvio), calculado sobre os lugares da Terra avaliados;
-  o alvo usa a mesma média e o mesmo desvio, para ficar no mesmo referencial.
-- **wᵢ** é o peso do critério, definido pela equipe e explicado na tela.
-- **Dado ausente não vira nota**: sai da conta e aparece listado.
-- **D menor = mais parecido nesses critérios.** Não é probabilidade de que os lugares sejam equivalentes.
-
-### Os três objetivos
-
-| Objetivo | Critérios (peso) | O que **não** concluir |
-|---|---|---|
-| **Navegação de rovers** | área transitável pelo rover de referência (3), declividade média (3), rugosidade a 250 m (3), rugosidade a 1 km (2), expoente de Hurst (1) | Semelhança visual não comprova navegabilidade; pedras menores que o pixel não são medidas. |
-| **Astrobiologia** | chuva / aridez (3), carbono orgânico do solo (2), vegetação — NDVI (2), temperatura mínima (1) | Solo seco não significa composição igual à de Marte. |
-| **Operações de base** | área apta para pouso (3), declividade média (2), temperatura mínima (2), rugosidade a 250 m (1) | Nenhum lugar da Terra reproduz a gravidade, a pressão ou a radiação do alvo. |
-
-Os limites de declive vêm de fontes da NASA: rover Perseverance (30°, Marte), rover VIPER (15°, Lua), área de pouso do
-Artemis (5°, Lua) e do workshop de pouso humano em Marte (15°).
-
-## Resultados
-
-Cada objetivo tem uma **referência conhecida** citada no guia de mentoria do desafio. Se o método funciona, ela deve
-aparecer entre os mais parecidos com o alvo.
-
-| Objetivo × alvo | Referência | Posição dela | Validação | Candidato novo (melhor sem estudos) |
-|---|---|---|---|---|
-| Astrobiologia × Cratera Jezero (Marte) | Deserto do Atacama | 7º de 20 | ✅ passa | Cratera El’gygytgyn (Rússia) |
-| Operações de base × Mons Mouton (Lua, Artemis III) | Cratera de Haughton | 1º de 20 | ✅ passa | Planalto de Putorana (Rússia) |
-| Navegação de rovers × Cratera Jezero (Marte) | Vale da Morte | 19º de 20 | ❌ não passa | **Jalapão (TO), Brasil** — 2º de 20 |
-
-- **Por que o Vale da Morte não passou:** o ponto usado fica no salar de Badwater, muito mais plano que Jezero. O
-  resultado fica visível na tela; os pesos não foram ajustados para "passar".
-- **Contribuição original:** o **Jalapão (TO)** aparece como o candidato sem estudos mais parecido com Jezero para
-  testar rovers, logo atrás do Atacama. É uma **hipótese**: precisa de validação em campo antes de ser chamado de
-  análogo.
-
-## Como garantimos que a comparação é justa
-
-Os mentores da NASA pediram que o modelo **explique como mede a semelhança** e **compense as diferenças de escala e de
-atmosfera** entre os sensores da Terra e os dos planetas.
-
-| Problema | Como o PlanetMatch resolve |
-|---|---|
-| Os sensores têm resoluções diferentes (Terra 30 m, Marte ~20 m, Lua ~10–35 m) | Mesma área e mesmo pixel nos dois lados, **nunca mais fino que o sensor mais grosso**. Se a grade ficar fina demais, a tela avisa. |
-| A inclinação muda conforme a escala em que é medida | **Rugosidade em várias escalas** ([Shepard et al. 2001](https://doi.org/10.1029/2000JE001429)): a variação de altura é comparada na **mesma distância em metros** (117 m, 234 m, 469 m…), não numa escala só. |
-| A altitude é medida a partir de referências diferentes (nível do mar, areoide, esfera lunar) | Só usamos medidas relativas: declividade, amplitude e rugosidade. |
-| A Terra tem atmosfera densa, Marte tem poeira e a Lua não tem atmosfera | As notas de terreno vêm só do **relevo** (geometria), que névoa e poeira não alteram. |
-| As fotos vêm de câmeras diferentes | A foto da Terra (Sentinel-2) já vem sem o efeito da atmosfera, é **simulada na faixa de cor da câmera de Marte ou da Lua** e recebe o mesmo ajuste de contraste. As fotos são só visuais: não entram em nenhuma nota. |
-| Nuvens na foto da Terra | Nuvens e sombras são retiradas **pixel a pixel** pela classificação do próprio Sentinel-2 e substituídas por outra data. |
-| Buracos nos modelos de Marte e da Lua | No 3D, aparecem em cinza ("sem dado do sensor"); nenhuma medida usa esses pontos. |
-
-## Dados e fontes
-
-Todas as fontes são primárias: agências espaciais, institutos científicos e artigos revisados por pares.
-
-| Para quê | Dado | Fonte |
-|---|---|---|
-| Relevo da Terra | Copernicus DEM GLO-30 (radar TanDEM-X, 30 m) | ESA/Copernicus, via [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/cop-dem-glo-30) |
-| Relevo e fotos de Marte | MRO Context Camera — modelos de relevo e ortoimagens | NASA/JPL/MSSS, via [USGS Astrogeology](https://stac.astrogeology.usgs.gov/) |
-| Relevo e fotos da Lua | Kaguya Terrain Camera v2 (inclusive o polo sul) | JAXA, via USGS Astrogeology |
-| Fotos da Terra | Sentinel-2 L2A (cor verdadeira e bandas para a simulação) | ESA/Copernicus, via Microsoft Planetary Computer |
-| Clima | Temperatura, chuva, vento, umidade e radiação solar | [NASA POWER](https://power.larc.nasa.gov/) |
-| Vegetação e temperatura da superfície | MODIS MOD13Q1 e MOD11A2 (coleção 6.1) | NASA (LP DAAC / Earthdata) |
-| Solo | Textura, pH, carbono orgânico | [ISRIC SoilGrids 2.0](https://soilgrids.org/) (CC-BY 4.0) |
-| Tipo de rocha | Mapas geológicos de várias escalas | [Macrostrat](https://macrostrat.org/) (CC-BY 4.0) |
-| Química de Marte e da Lua | Espectrômetros de raios gama do Mars Odyssey e do Lunar Prospector | [NASA PDS Geosciences](https://pds-geosciences.wustl.edu/) |
-| Mapa | Blue Marble com relevo sombreado | [NASA GIBS](https://www.earthdata.nasa.gov/engage/open-data-services-software/earthdata-developer-portal/gibs-api) (Earthdata) |
-| Referências físicas | Gravidade, pressão e temperatura de Terra, Marte e Lua | [NASA Planetary Fact Sheets](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) |
-| Limites dos veículos | Perseverance, VIPER e jipe lunar do Apollo | Páginas e relatórios da NASA (citados na tela) |
-
-O passaporte científico de cada lugar registra, para cada camada: produto, missão, endereço, versão, licença, época,
-sistema de referência, resolução, pixels sem dado e incerteza.
-
-## Os lugares analisados
-
-Cada lugar tem uma ficha com **o que é parecido**, **onde a analogia falha** e **como ajuda a exploração**, e cita
-artigos revisados por pares (DOI conferido na Crossref).
-
-| Situação | Lugares |
-|---|---|
-| **Referências estudadas na literatura** (12) | Deserto do Atacama, Cratera de Haughton e Vale da Morte (as três citadas no desafio), Ojos del Salado, Bacia de Tindouf, Rub’ al Khali, Salar de Uyuni, Bacia de Qaidam, Altiplano-Puna, Depressão de Danakil, Ilha de Axel Heiberg e Cratera de Ries |
-| **Propostos pelo projeto** (3) | Deserto de Nefud, Cratera El’gygytgyn e Planalto de Putorana — nenhum artigo os trata como análogo |
-| **Áreas do Brasil na busca** (5) | Raso da Catarina (BA), Jalapão (TO), Lençóis Maranhenses (MA), Vale da Lua (GO) e Chapada Diamantina (BA) — entram só pelas medidas |
-
-Referência geral sobre análogos: [NASA Planetary Analogs](https://science.nasa.gov/solar-system/planetary-analogs/).
-
-## Comparação detalhada (abaixo do ranking)
-
-Ao abrir um candidato, a plataforma mostra lado a lado com o alvo:
-
-- **Notas por critério (0 a 100)**, cada uma com a regra escrita e, quando baixa, o provável motivo;
-- **Validação científica**: o gráfico de rugosidade em várias escalas e a compensação de cada sensor;
-- **Equipamentos da NASA**: quanto do terreno o Perseverance, o VIPER, o jipe lunar e o módulo de pouso conseguiriam
-  percorrer nos dois lugares, e quanto o veículo pesaria a mais na Terra (2,6× em relação a Marte; 6,1× em relação à
-  Lua);
-- **Composição**: química medida no alvo, com incerteza;
-- **Medidas ambientais** do lugar da Terra;
-- **Imersão**: relevo 3D com régua de altura real e fotos de satélite da mesma área (com a opção de simular a câmera
-  do alvo).
-
-## Limitações
-
-- A busca cobre 20 lugares (catálogo + 5 áreas do Brasil), não o planeta inteiro.
-- O pixel do relevo tem dezenas de metros: pedras e degraus menores não são medidos.
-- O Copernicus DEM inclui vegetação e construções; os modelos de Marte e da Lua medem o chão.
-- A química das rochas da Terra em óxidos ainda não está disponível para comparar com a do alvo: a fonte adequada
-  (EarthChem) exige cadastro. A tela mostra "pendente" em vez de estimar.
-- Candidatos novos são **hipóteses**: precisam de validação em campo.
-
----
-
-## Como rodar
-
-**Requisitos:** Node.js 22.12 ou mais recente (o Vite 7 exige 20.19+ ou 22.12+). No Windows, use `npm.cmd` no lugar de `npm` se o PowerShell bloquear scripts.
-
-1. Copie `backend/.env.example` para `backend/.env` e preencha de acordo com o .env.example
-
-Nenhuma dessas APIs exige chave ou cadastro.
-
-2. Terminal 1 — backend:
-
-```bash
-cd backend && npm install && npm run dev
-```
-
-3. Terminal 2 — frontend:
-
-```bash
-cd frontend && npm install && npm run dev
-```
-
-4. Abra http://localhost:5173.
-
-A primeira busca de cada objetivo consulta todos os lugares nas APIs e pode levar de 15 segundos (rover) a 1 minuto
-(astrobiologia); depois fica em cache enquanto o servidor estiver ligado.
-
-## Arquitetura
-
-```
-backend/    Node + Express + TypeScript, no padrão MVC
-  model/        regras e cálculos (objetivos, ranking, validação, relevo, compatibilidade…)
-  services/     acesso às APIs externas e montagem dos resultados
-  controller/   recebe a requisição e chama os services
-  routes/       define os endereços da API
-frontend/   React + TypeScript (Vite), three.js (relevo 3D) e MapLibre (mapa)
-```
-
-### Rotas principais da API
-
-| Rota | O que devolve |
-|---|---|
-| `GET /api/objetivos` | Objetivos, critérios, pesos e a fórmula do índice |
-| `GET /api/ranking?objetivo=rover&local=jezero` | Lugares da Terra ordenados pela distância ao alvo, com o cálculo de cada critério e a validação |
-| `GET /api/passaporte?objetivo=&local=&candidato=` | Passaporte científico de um lugar, com a origem de cada dado |
-| `GET /api/compatibilidade?local=&analogo=` | Comparação detalhada: notas por critério, validação científica, equipamentos e composição |
-| `GET /api/locais` · `GET /api/analogos` | Regiões da Lua e de Marte · fichas dos lugares da Terra |
-| `POST /api/relevo` · `GET /api/locais/:id/relevo` | Relevo da Terra · relevo do alvo |
-| `POST /api/imagem` · `GET /api/locais/:id/imagem` | Foto de satélite da Terra (com simulação da câmera do alvo) · foto do alvo |
-| `GET /api/ambiente?lon=&lat=` | Clima, vegetação, solo e rocha de um ponto da Terra |
-| `GET /api/locais/:id/composicao` | Química da superfície do alvo, com incerteza |
-
-## Referências do método
-
-- Shepard et al. (2001) — rugosidade de terrenos naturais em várias escalas. [doi:10.1029/2000JE001429](https://doi.org/10.1029/2000JE001429)
-- Kreslavsky & Head (2000) — rugosidade de Marte em escala de quilômetros. [doi:10.1029/2000JE001259](https://doi.org/10.1029/2000JE001259)
-- Chavez (1988) — correção do espalhamento atmosférico em imagens. [doi:10.1016/0034-4257(88)90019-3](https://doi.org/10.1016/0034-4257(88)90019-3)
-- Peña-Asensio et al. (2025) — análise multicritério dos locais de pouso do Artemis III, Acta Astronautica. [doi:10.1016/j.actaastro.2024.10.049](https://doi.org/10.1016/j.actaastro.2024.10.049)
-- NASA (2024) — [regiões de pouso do Artemis III](https://www.nasa.gov/news-release/nasa-provides-update-on-artemis-iii-moon-landing-regions/)
-- NASA (2015) — [workshop de locais de pouso humano em Marte](https://www.nasa.gov/wp-content/uploads/2015/06/hls2-2nd-announcement-7-8.pdf)
-- Boynton et al. (2007) e Prettyman et al. (2006) — química de Marte e da Lua por espectrômetros de raios gama ([NASA PDS](https://pds-geosciences.wustl.edu/))
-
-As referências de cada lugar da Terra estão nas fichas e no passaporte científico.
+**PlanetMatch — aproximando a exploração espacial da Terra por meio de dados, tecnologia e ciência.**
