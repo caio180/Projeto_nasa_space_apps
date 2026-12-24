@@ -15,10 +15,12 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import rotas from './routes/rotas.ts';
 import { AppError } from './model/model.ts';
+import morgan from 'morgan';
 
 const app = express();
 const porta = Number(process.env.PORT);
 
+app.use(morgan('dev'));
 app.use(express.json());
 // CORS: quais sites podem chamar esta API pelo navegador.
 // - Sem CORS_ORIGIN: qualquer site (a API é pública e só lê dados abertos).
